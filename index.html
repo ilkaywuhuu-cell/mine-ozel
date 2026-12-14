@@ -3,216 +3,249 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mine'ye Özel ✨</title>
+    <title>ROOT@MINE:~# ACCESS GRANTED</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
+            background-color: #05050a;
+            color: #ff2a85;
+            font-family: 'Courier New', Courier, monospace;
             height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: radial-gradient(circle at top, #2b1055 0%, #7597de 0%, #1a0b2e 100%);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             overflow: hidden;
-            color: #fff;
-            text-align: center;
-        }
-        /* Arka plan yıldızları */
-        .star {
-            position: absolute;
-            background: white;
-            border-radius: 50%;
-            animation: twinkle 2s infinite alternate;
-        }
-        @keyframes twinkle {
-            from { opacity: 0.2; transform: scale(0.8); }
-            to { opacity: 1; transform: scale(1.2); }
-        }
-        .card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(15px);
-            padding: 40px 30px;
-            border-radius: 25px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            max-width: 420px;
-            width: 90%;
-            z-index: 10;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-        }
-        h1 {
-            font-size: 2.3em;
-            margin-bottom: 12px;
-            background: linear-gradient(to right, #ff9a9e, #fecfef);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .subtitle {
-            font-size: 1.05em;
-            line-height: 1.6;
-            color: #e0d7ff;
-            margin-bottom: 20px;
-        }
-        .reasons-box {
-            background: rgba(0, 0, 0, 0.25);
-            padding: 15px;
-            border-radius: 15px;
-            margin-bottom: 25px;
-            min-height: 65px;
             display: flex;
+            justify-content: center;
             align-items: center;
-            justify-content: center;
-            font-style: italic;
-            font-size: 1em;
-            color: #ffd1dc;
-            border: 1px dashed rgba(255, 182, 193, 0.4);
         }
-        .btn-group {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        .btn {
-            background: linear-gradient(45deg, #ff4b72, #ff758c);
-            color: white;
-            border: none;
-            padding: 12px 22px;
-            font-size: 0.95em;
-            font-weight: bold;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 4px 15px rgba(255, 75, 114, 0.4);
-        }
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.2);
-            box-shadow: none;
-        }
-        .btn:hover { transform: scale(1.05); }
-        
-        /* Açılır Mektup Penceresi */
-        .modal {
-            display: none;
+        canvas#matrix {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.75);
-            justify-content: center;
-            align-items: center;
-            z-index: 20;
-            padding: 20px;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 1;
+            opacity: 0.35;
         }
-        .modal-content {
-            background: #fff0f5;
-            color: #333;
-            padding: 30px;
-            border-radius: 20px;
-            max-width: 400px;
-            width: 100%;
-            text-align: left;
+        .terminal-window {
             position: relative;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            animation: popIn 0.4s ease;
+            z-index: 10;
+            width: 92%;
+            max-width: 650px;
+            background: rgba(10, 10, 18, 0.88);
+            border: 1px solid #ff2a85;
+            box-shadow: 0 0 25px rgba(255, 42, 133, 0.4), inset 0 0 15px rgba(255, 42, 133, 0.15);
+            border-radius: 10px;
+            backdrop-filter: blur(8px);
+            overflow: hidden;
         }
-        @keyframes popIn {
-            from { transform: scale(0.7); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+        .terminal-header {
+            background: #161625;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #ff2a85;
         }
-        .modal-content h2 { color: #d6336c; margin-bottom: 15px; }
-        .modal-content p { line-height: 1.7; font-size: 1.05em; margin-bottom: 20px; }
-        .close-btn {
-            background: #d6336c; color: white; border: none;
-            padding: 8px 20px; border-radius: 20px; cursor: pointer; font-weight: bold;
+        .dots { display: flex; gap: 7px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+        .title { font-size: 0.85em; color: #00f3ff; letter-spacing: 1px; }
+        .terminal-body {
+            padding: 25px;
+            min-height: 360px;
+            max-height: 80vh;
+            overflow-y: auto;
         }
-        .floating-heart {
-            position: absolute;
-            pointer-events: none;
-            animation: flyUp 4s ease-out forwards;
-            z-index: 15;
+        .boot-log {
+            color: #00f3ff;
+            font-size: 0.9em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            white-space: pre-line;
         }
-        @keyframes flyUp {
-            0% { transform: translateY(0) scale(1); opacity: 1; }
-            100% { transform: translateY(-80vh) scale(1.5); opacity: 0; }
+        .highlight { color: #ff2a85; font-weight: bold; text-shadow: 0 0 8px #ff2a85; }
+        .glitch {
+            font-size: 2em;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            color: #fff;
+            text-shadow: 0.05em 0 0 #ff2a85, -0.03em -0.04em 0 #00f3ff;
+            animation: glitch 1.5s infinite;
+            margin: 15px 0;
+        }
+        @keyframes glitch {
+            0% { text-shadow: 0.05em 0 0 #ff2a85, -0.05em -0.025em 0 #00f3ff; }
+            15% { text-shadow: -0.05em -0.025em 0 #ff2a85, 0.025em 0.025em 0 #00f3ff; }
+            50% { text-shadow: 0.025em 0.05em 0 #ff2a85, 0.05em 0 0 #00f3ff; }
+            100% { text-shadow: -0.025em 0 0 #ff2a85, -0.025em -0.025em 0 #00f3ff; }
+        }
+        .progress-container {
+            width: 100%;
+            background: #1a1a2e;
+            border: 1px solid #00f3ff;
+            height: 18px;
+            border-radius: 4px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00f3ff, #ff2a85);
+            transition: width 0.2s;
+        }
+        .hidden-panel { display: none; animation: fadeIn 0.8s forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .cyber-btn {
+            background: transparent;
+            color: #00f3ff;
+            border: 1px solid #00f3ff;
+            padding: 12px 15px;
+            font-family: inherit;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.25s;
+            text-align: center;
+            border-radius: 5px;
+        }
+        .cyber-btn:hover {
+            background: #00f3ff;
+            color: #05050a;
+            box-shadow: 0 0 15px #00f3ff;
+            font-weight: bold;
+        }
+        .cyber-btn.pink {
+            color: #ff2a85;
+            border-color: #ff2a85;
+        }
+        .cyber-btn.pink:hover {
+            background: #ff2a85;
+            color: #fff;
+            box-shadow: 0 0 15px #ff2a85;
+        }
+        .output-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 243, 255, 0.06);
+            border-left: 3px solid #ff2a85;
+            color: #f0f0f5;
+            line-height: 1.6;
+            font-size: 0.95em;
+            min-height: 95px;
+            white-space: pre-line;
         }
     </style>
 </head>
 <body>
-
-    <div class="card">
-        <h1>İyi Ki Varsın Mine ✨</h1>
-        <p class="subtitle">Gökyüzündeki milyonlarca yıldız arasında en parlak olanı sensin.</p>
-        
-        <div class="reasons-box" id="sozKutusu">
-            "Gülüşün, en sıradan günü bile unutulmaz kılıyor..."
+    <canvas id="matrix"></canvas>
+    <div class="terminal-window">
+        <div class="terminal-header">
+            <div class="dots">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+            </div>
+            <div class="title">root@kali: ~/target/MINE_HEART</div>
+            <div style="font-size: 0.8em; color: #27c93f;">● ONLINE</div>
         </div>
-
-        <div class="btn-group">
-            <button class="btn btn-secondary" onclick="yeniSoz()">Başka Bir Neden ✨</button>
-            <button class="btn" onclick="mektupAc()">Mektubu Aç 💌</button>
+        <div class="terminal-body">
+            <div id="bootScreen">
+                <div class="boot-log" id="logText"></div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="pBar"></div>
+                </div>
+            </div>
+            <div class="hidden-panel" id="mainPanel">
+                <div style="color: #27c93f; font-size: 0.85em;">[✔] FIREWALL BYPASSED — TARGET IDENTIFIED</div>
+                <div class="glitch">HEDEF: MİNE ❤️</div>
+                <p style="color: #b8c1ec; font-size: 0.95em; line-height: 1.5;">
+                    Sistemdeki tüm güvenlik duvarları aşıldı. <span class="highlight">Mine.exe</span> kalp çekirdeğine kalıcı olarak sızdı. Komut seçin:
+                </p>
+                <div class="btn-grid">
+                    <button class="cyber-btn" onclick="runCommand('scan')">[1] Kalp Taraması</button>
+                    <button class="cyber-btn" onclick="runCommand('exploit')">[2] Zaafiyet Analizi</button>
+                    <button class="cyber-btn pink" onclick="runCommand('decrypt')">[3] Şifreli Mektubu Çöz 🔓</button>
+                </div>
+                <div class="output-box" id="consoleOutput">[>] Sistem hazır. Yukarıdaki modüllerden birini çalıştırın...</div>
+            </div>
         </div>
     </div>
-
-    <div class="modal" id="mektupModal">
-        <div class="modal-content">
-            <h2>Sevgili Mine, ❤️</h2>
-            <p>
-                Bu küçük sayfayı sadece sana özel hazırladım. Varlığınla hayatıma kattığın güzellik, 
-                enerji ve mutluluk için sana ne kadar teşekkür etsem az. <br><br>
-                Yüzündeki o güzel gülümseme hiç eksilmesin...
-            </p>
-            <button class="close-btn" onclick="mektupKapat()">Kapat 💖</button>
-        </div>
-    </div>
-
     <script>
-        // Arka plana yıldız ekleme
-        for (let i = 0; i < 60; i++) {
-            const star = document.createElement('div');
-            star.className = 'star';
-            const size = Math.random() * 3 + 1 + 'px';
-            star.style.width = size;
-            star.style.height = size;
-            star.style.top = Math.random() * 100 + 'vh';
-            star.style.left = Math.random() * 100 + 'vw';
-            star.style.animationDelay = Math.random() * 2 + 's';
-            document.body.appendChild(star);
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const chars = '01MİNE❤️✨0101#<>/\\*';
+        const fontSize = 15;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(5, 5, 10, 0.08)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.font = fontSize + 'px monospace';
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillStyle = Math.random() > 0.2 ? '#ff2a85' : '#00f3ff';
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
         }
-
-        const sozler = [
-            "Gülüşün, en sıradan günü bile unutulmaz kılıyor...",
-            "Seninle konuşurken zamanın nasıl geçtiğini hiç anlamıyorum.",
-            "En karanlık anlarda bile içimi ısıtan tek ışıksın.",
-            "Her detayınla o kadar özelsin ki, iyi ki yollarımız kesişmiş.",
-            "Sadece varlığın bile dünyayı daha güzel bir yer yapıyor."
+        setInterval(drawMatrix, 45);
+        const logs = [
+            "[>] Initializing cyber-love protocol v2.6...",
+            "[>] Scanning network for target: [MİNE]...",
+            "[>] IP Found: 192.168.1.100 (Kalbin_Merkezi)",
+            "[>] Bypassing encryption layers...",
+            "[>] Injecting love_payload.sh...",
+            "[>] ACCESS GRANTED!"
         ];
-        let index = 0;
-
-        function yeniSoz() {
-            index = (index + 1) % sozler.length;
-            document.getElementById('sozKutusu').innerText = `"${sozler[index]}"`;
-            kalpPatlat(8);
+        let logIdx = 0;
+        let progress = 0;
+        const bootInterval = setInterval(() => {
+            if (logIdx < logs.length) {
+                document.getElementById('logText').textContent += logs[logIdx] + "\n";
+                logIdx++;
+                progress += 17;
+                document.getElementById('pBar').style.width = Math.min(progress, 100) + "%";
+            } else {
+                clearInterval(bootInterval);
+                setTimeout(() => {
+                    document.getElementById('bootScreen').style.display = 'none';
+                    document.getElementById('mainPanel').style.display = 'block';
+                }, 600);
+            }
+        }, 450);
+        let typeTimer;
+        function typeWriter(text) {
+            clearInterval(typeTimer);
+            const out = document.getElementById('consoleOutput');
+            out.textContent = "";
+            let i = 0;
+            typeTimer = setInterval(() => {
+                if (i < text.length) {
+                    out.textContent += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typeTimer);
+                }
+            }, 25);
         }
-
-        function mektupAc() {
-            document.getElementById('mektupModal').style.display = 'flex';
-            kalpPatlat(20);
-        }
-
-        function mektupKapat() {
-            document.getElementById('mektupModal').style.display = 'none';
-        }
-
-        function kalpPatlat(adet) {
-            const emojiler = ['❤️', '💖', '✨', '🌸', '💕'];
-            for (let i = 0; i < adet; i++) {
-                const el = document.createElement('div');
-                el.className = 'floating-heart';
-                el.innerText = emojiler[Math.floor(Math.random() * emojiler.length)];
-                el.style.left = (Math.random() * 80 + 10) + 'vw';
-                el.style.bottom = '10vh';
-                el.style.fontSize = (Math.random() * 15 + 18) + 'px';
-                el.style.animationDuration = (Math.random() * 2 + 2) + 's';
-                document.body.appendChild(el);
-                setTimeout(() => el.remove(), 4000);
+        function runCommand(cmd) {
+            if (cmd === 'scan') {
+                typeWriter("[>] TARAMA SONUCU:\n• Hedef: Mine\n• Gülüş Etkisi: %1000 (Kritik Seviye)\n• Durum: Sistemdeki tüm kontrolü ele geçirdi.\n• Not: Antivirüs bile seni engellemek istemiyor ❤️");
+            } else if (cmd === 'exploit') {
+                typeWriter("[>] ZAAFİYET RAPORU:\n• Açık Türü: Gözlerine Bakınca Kitlenme (Zero-Day)\n• Etki Alanı: Tüm zihin ve kalp sunucuları\n• Çözüm: Kapatılamaz, ömür boyu aktif kalacak ✨");
+            } else if (cmd === 'decrypt') {
+                typeWriter("[>] ŞİFRE ÇÖZÜLDÜ [AES-256 -> KALP]:\n\nSevgili Mine, dünyadaki hiçbir güvenlik duvarı seni düşünmeme engel olamaz. İyi ki varsın, her şey seninle çok daha güzel... ❤️");
             }
         }
     </script>
